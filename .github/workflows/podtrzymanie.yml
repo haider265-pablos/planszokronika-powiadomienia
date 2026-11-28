@@ -1,0 +1,24 @@
+name: Podtrzymanie harmonogramu
+
+# GitHub wylacza harmonogram w repo publicznym po 60 dniach bez zmian.
+# Ten plik raz w miesiacu zapisuje date w zyje.txt, zeby do tego nie doszlo.
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zyje:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          date -u > zyje.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add zyje.txt
+          git commit -m "Podtrzymanie harmonogramu" || exit 0
+          git push
