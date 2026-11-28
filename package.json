@@ -1,0 +1,8 @@
+{
+  "name": "planszokronika-powiadomienia",
+  "private": true,
+  "description": "Wysyla powiadomienia FCM z kolejki users/*/notifications (co 5 minut, GitHub Actions)",
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
