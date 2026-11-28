@@ -1,0 +1,24 @@
+name: Powiadomienia PlanszoKroniki
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"     # co 5 minut (GitHub bywa opozniony)
+  workflow_dispatch:           # przycisk "Run workflow" do testow
+
+concurrency:
+  group: powiadomienia
+  cancel-in-progress: false
+
+jobs:
+  wyslij:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node wyslij.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
